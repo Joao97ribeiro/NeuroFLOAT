@@ -11,10 +11,10 @@
   <link rel="icon" type="image/png" href="figures/logo.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="static/css/style.css?v=202612041300">
+  <link rel="stylesheet" href="static/css/style.css?v=202612041500">
   <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script defer src="static/js/data.js?v=202612041300"></script>
-  <script defer src="static/js/app.js?v=202612041300"></script>
+  <script defer src="static/js/data.js?v=202612041500"></script>
+  <script defer src="static/js/app.js?v=202612041500"></script>
 <style>
 .nf-nav{border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:30;}
 .nf-nav .navbar-item{font-size:0.9rem;color:#2d3748;}
@@ -139,16 +139,9 @@ html{scroll-padding-top:3.5rem;}
     </div>
     <div class="box"><div id="profile-plot"></div>
       <p id="profile-note" class="how has-text-centered"></p></div>
-    <details class="nf-details">
-      <summary>The three towers</summary>
-      <p class="how" style="margin-top:0.8rem;">Same turbine (IEA-22-280-RWT), semi-submersible, controller and mooring. <span class="tw-ref">REF</span> is the reference tower (governing damage 32); <span class="tw-opt1">OPT1</span> and <span class="tw-opt2">OPT2</span> are fatigue-aware redesigns from <a href="https://joao97ribeiro.github.io/FLOAT/">FLOAT</a> (1.28 and 0.935).</p>
-    <div class="columns is-mobile is-multiline">
-      <div class="column is-one-quarter"><figure class="image"><img src="figures/tower_geometry_damage_A.png" alt="Outer diameter along the height"></figure></div>
-      <div class="column is-one-quarter"><figure class="image"><img src="figures/tower_geometry_damage_B.png" alt="Wall thickness along the height"></figure></div>
-      <div class="column is-one-quarter"><figure class="image"><img src="figures/tower_geometry_damage_C.png" alt="Lifetime damage along the height"></figure></div>
-      <div class="column is-one-quarter"><figure class="image"><img src="figures/tower_geometry_damage_D.png" alt="Tower legend"></figure></div>
-    </div>
-    </details>
+    <h3 class="title is-5" style="margin-top:2rem;">The Three Towers</h3>
+    <p class="how">Same turbine (IEA-22-280-RWT), semi-submersible, controller and mooring. <span class="tw-ref">REF</span> is the reference tower (governing damage 32); <span class="tw-opt1">OPT1</span> and <span class="tw-opt2">OPT2</span> are fatigue-aware redesigns from <a href="https://joao97ribeiro.github.io/FLOAT/">FLOAT</a> (1.28 and 0.935). Click a tower in the legend to hide it.</p>
+    <div class="box"><div id="tower-plot"></div></div>
   </div>
 </section>
 
@@ -156,7 +149,7 @@ html{scroll-padding-top:3.5rem;}
 <section class="section" id="budget">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Why 3×3 and Six Seeds?</h2>
-    <p class="subtitle is-6">Choose a tower, a wave plane and a number of seeds (all 22 wind speeds are always kept) and compare with the full campaign.</p>
+    <p class="subtitle is-6">Try smaller or larger campaigns than the one we kept. Choose a tower, a wave plane and a number of seeds (all 22 wind speeds are always kept): the cards give the error averaged over the tower and the plot shows where along the tower it comes from.</p>
     <div class="buttons has-addons is-centered" style="margin-bottom:0.4rem;">
       <button class="button is-small is-rounded cfg-tower is-dark" data-v="Ref">REF</button>
       <button class="button is-small is-rounded cfg-tower" data-v="Opt1">OPT1</button>
@@ -179,6 +172,7 @@ html{scroll-padding-top:3.5rem;}
     <div class="box">
       <div class="columns is-mobile is-multiline has-text-centered" id="cfg-cards"></div>
       <p class="how has-text-centered" id="cfg-note"></p>
+      <p class="title is-6 has-text-centered" id="cfg-plot-title" style="margin:1.2rem 0 0.2rem;"></p>
       <div id="cfg-plot"></div>
     </div>
 

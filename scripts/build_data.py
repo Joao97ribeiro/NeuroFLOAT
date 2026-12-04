@@ -72,6 +72,9 @@ def main():
                     help="Stage 1/2 profiles per configuration, from the "
                     "NeuroFLOAT repo (neurofloat.stage1_profile and "
                     "results/stage2/stage2.json)")
+    ap.add_argument("--geometry", required=True,
+                    help="Outer diameter and wall thickness per section, "
+                    "from the FLOATBench section columns")
     a = ap.parse_args()
     prop = json.load(open(os.path.join(a.paper_dir, "_propagation_towers.json")))
     quad = json.load(open(os.path.join(a.paper_dir, "notes", "revision_E",
@@ -98,7 +101,8 @@ def main():
                             for c in CONFIGS[t]] for t in TOWERS},
             "seeds": SEEDS, "surrogates": SURROGATES,
             "ensembles": ENSEMBLES,
-            "cfg_profiles": json.load(open(a.cfg_profiles))}
+            "cfg_profiles": json.load(open(a.cfg_profiles)),
+            "geometry": json.load(open(a.geometry))}
     with open(a.out, "w", encoding="utf-8") as f:
         f.write("window.NF_DATA = " + json.dumps(data, separators=(",", ":"))
                 + ";\n")

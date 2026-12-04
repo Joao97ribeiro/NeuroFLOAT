@@ -125,26 +125,39 @@
     }
     document.getElementById("cfg-note").innerHTML = note;
 
-    // lifetime-damage curve of the chosen configuration
-    var t = D.towers[cfg.tower], pr = D.cfg_profiles[cfg.tower][cfg.k + "-" + cfg.ns];
-    var tr = [
-      { x: t.height, y: t.full, name: "Full campaign (6,468)", mode: "lines",
-        line: { color: GREY, width: 7 } },
-      { x: t.height, y: pr.s1, name: "Stage 1 (" + c.sims.toLocaleString("en-US") + ")",
-        mode: "lines", line: { color: NAVY, width: 2 } }
-    ];
+    // error along the tower of the chosen campaign, against the retained one
+    var t = D.towers[cfg.tower], P = D.cfg_profiles[cfg.tower];
+    var pr = P[cfg.k + "-" + cfg.ns], base = P["3-6"];
+    function err(p) { return p.map(function (v, i) { return pct(v, t.full[i]); }); }
+    var name = cfg.k + "\u00d7" + cfg.k + ", " + cfg.ns + " seeds";
+    var tr = [{ x: t.height, y: t.height.map(function () { return 0; }),
+                name: "Full campaign (6,468 simulations)", mode: "lines",
+                line: { color: GREY, width: 5 }, hoverinfo: "skip" }];
+    if (!retained) {
+      tr.push({ x: t.height, y: err(base.s1), name: "Retained 3\u00d73, 6 seeds: Stage 1",
+                mode: "lines", line: { color: NAVY, width: 1.5, dash: "dash" }, opacity: 0.35 });
+    }
+    tr.push({ x: t.height, y: err(pr.s1), name: name + ": Stage 1",
+              mode: "lines+markers", line: { color: NAVY, width: 2.5 }, marker: { size: 4 } });
     if (pr.s2) {
-      tr.push({ x: t.height, y: pr.s2, name: "Stage 2", mode: "lines",
-                line: { color: RED, width: 2, dash: "dot" } });
+      tr.push({ x: t.height, y: err(pr.s2), name: name + ": Stage 2",
+                mode: "lines+markers", line: { color: RED, width: 2.5, dash: "dot" },
+                marker: { size: 4 } });
     }
     Plotly.react("cfg-plot", tr, {
-      font: FONT, margin: { l: 70, r: 20, t: 10, b: 50 }, height: 340,
+      font: FONT, margin: { l: 70, r: 20, t: 10, b: 50 }, height: 360,
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
       xaxis: { title: "Tower height (m), base \u2192 top", range: [-3, 152],
                gridcolor: "#eee", zeroline: false },
-      yaxis: { title: "Lifetime damage D", gridcolor: "#eee", zeroline: false },
-      legend: { orientation: "h", y: -0.25 }, hovermode: "x unified"
+      yaxis: { title: "Error vs full campaign (%)", gridcolor: "#eee", zeroline: false },
+      legend: { orientation: "h", y: -0.28 }
     }, CFG);
+    document.getElementById("cfg-plot-title").innerHTML =
+      "Error along the <span class='tw-" + cfg.tower.toLowerCase() + "'>" +
+      cfg.tower.toUpperCase() + "</span> tower with " + name +
+      " (" + c.sims.toLocaleString("en-US") + " simulations)" +
+      (retained ? "" : ", against the retained scheme (faint dashed)") +
+      ". Above zero is conservative.";
     drawEns();
   }
 
@@ -220,6 +233,36 @@
       cfg.k + "×" + cfg.k + " with " + cfg.ns + " seeds. Gradient-boosted trees (CatBoost) carry most of the weight.";
   }
 
+  /* ---------- tower geometry ---------- */
+  function drawTowers() {
+    var T = ["Ref", "Opt1", "Opt2"], tr = [];
+    var DASH = { Ref: "solid", Opt1: "solid", Opt2: "solid" };
+    T.forEach(function (t, q) {
+      var h = D.towers[t].height, G = D.geometry[t];
+      [["diameter_m", "x", "y", " m"], ["thickness_mm", "x2", "y2", " mm"]].forEach(function (a) {
+        tr.push({ x: h, y: G[a[0]], xaxis: a[1], yaxis: a[2], name: t.toUpperCase(),
+                  legendgroup: t, showlegend: a[0] === "diameter_m", mode: "lines",
+                  line: { color: TCOL[t], width: 2.5, dash: DASH[t] },
+                  hovertemplate: "%{x:.1f} m: %{y:.2f}" + a[3] + "<extra>" + t.toUpperCase() + "</extra>" });
+      });
+      tr.push({ x: h, y: D.towers[t].full, xaxis: "x3", yaxis: "y3", name: t.toUpperCase(),
+                legendgroup: t, showlegend: false, mode: "lines",
+                line: { color: TCOL[t], width: 2.5 },
+                hovertemplate: "%{x:.1f} m: D = %{y:.3f}<extra>" + t.toUpperCase() + "</extra>" });
+    });
+    var ax = { title: "Height (m)", gridcolor: "#eee", zeroline: false, range: [-3, 152] };
+    Plotly.react("tower-plot", tr, {
+      font: FONT, margin: { l: 55, r: 15, t: 40, b: 50 }, height: 340,
+      paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+      grid: { rows: 1, columns: 3, pattern: "independent" },
+      xaxis: ax, xaxis2: ax, xaxis3: ax,
+      yaxis: { title: "Outer diameter (m)", gridcolor: "#eee" },
+      yaxis2: { title: "Wall thickness (mm)", gridcolor: "#eee" },
+      yaxis3: { title: "Lifetime damage D (log)", type: "log", gridcolor: "#eee" },
+      legend: { orientation: "h", x: 0.5, xanchor: "center", y: 1.18 }
+    }, CFG);
+  }
+
   /* ---------- design-family calculator ---------- */
   function drawFamily() {
     var n = +document.getElementById("family-n").value;
@@ -262,6 +305,6 @@
     bindButtons("cfg-k", "data-v", function (v) { cfg.k = +v; drawCfg(); });
     bindButtons("cfg-ns", "data-v", function (v) { cfg.ns = +v; drawCfg(); });
     document.getElementById("family-n").addEventListener("input", drawFamily);
-    drawProfile(); drawCfg(); drawSurr(); drawFamily();
+    drawProfile(); drawCfg(); drawSurr(); drawFamily(); drawTowers();
   });
 })();
