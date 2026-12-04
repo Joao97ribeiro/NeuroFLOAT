@@ -11,10 +11,10 @@
   <link rel="icon" type="image/png" href="figures/logo.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="static/css/style.css?v=202612040800">
+  <link rel="stylesheet" href="static/css/style.css?v=202612040900">
   <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script defer src="static/js/data.js?v=202612040800"></script>
-  <script defer src="static/js/app.js?v=202612040800"></script>
+  <script defer src="static/js/data.js?v=202612040900"></script>
+  <script defer src="static/js/app.js?v=202612040900"></script>
 </head>
 <body>
 
@@ -189,15 +189,46 @@
     <div class="box"><div id="profile-plot"></div>
       <p id="profile-note" class="how has-text-centered"></p></div>
 
-    <h3 class="title is-4" style="margin-top:2rem;">How Small Can the Campaign Be?</h3>
+    <h3 class="title is-4" style="margin-top:2.5rem;">Choose a Reduced Campaign</h3>
+    <p class="subtitle is-6">Pick a tower, a wave plane and a number of seeds (all 22 wind speeds are always kept). The cards compare Stage 1, a bilinear interpolation of the retained bins and Stage 2 against the full campaign.</p>
+    <div class="buttons has-addons is-centered" style="margin-bottom:0.4rem;">
+      <button class="button is-small is-rounded cfg-tower is-dark" data-v="Ref">REF</button>
+      <button class="button is-small is-rounded cfg-tower" data-v="Opt1">OPT1</button>
+      <button class="button is-small is-rounded cfg-tower" data-v="Opt2">OPT2</button>
+    </div>
+    <div class="buttons has-addons is-centered" style="margin-bottom:0.4rem;">
+      <span class="button is-small is-static">Wave plane</span>
+      <button class="button is-small cfg-k" data-v="2">2×2</button>
+      <button class="button is-small cfg-k is-dark" data-v="3">3×3</button>
+      <button class="button is-small cfg-k" data-v="4">4×4</button>
+      <button class="button is-small cfg-k" data-v="5">5×5</button>
+    </div>
+    <div class="buttons has-addons is-centered">
+      <span class="button is-small is-static">Seeds</span>
+      <button class="button is-small cfg-ns" data-v="3">3</button>
+      <button class="button is-small cfg-ns" data-v="4">4</button>
+      <button class="button is-small cfg-ns" data-v="5">5</button>
+      <button class="button is-small cfg-ns is-dark" data-v="6">6</button>
+    </div>
+    <div class="box">
+      <div class="columns is-mobile is-multiline has-text-centered" id="cfg-cards"></div>
+      <p class="how has-text-centered" id="cfg-note"></p>
+      <div id="cfg-plot"></div>
+    </div>
+
+    <h3 class="title is-4" style="margin-top:2.5rem;">How Many Seeds?</h3>
+    <div class="box"><div id="seed-plot"></div>
+      <p class="how">Stage 1 lifetime-damage MRE of the 3×3 plane with <em>N<sub>s</sub></em> seeds: mean over all subsets of <em>N<sub>s</sub></em> of the six seeds, with the best and worst subset as the bar. With fewer than six seeds the result depends on which seeds are drawn, so all six are kept.</p></div>
+
+    <h3 class="title is-4" style="margin-top:2.5rem;">Which Surrogate?</h3>
     <div class="columns">
-      <div class="column">
-        <div class="box"><div id="budget-plot"></div>
-          <p class="how">Stage 1: lifetime-damage MRE when the 7×7 wave plane is reduced to k×k, with all wind speeds and six seeds. 3×3 is the smallest plane within about 1% on all three towers.</p></div>
+      <div class="column is-7">
+        <div class="box"><div id="surr-plot"></div>
+          <p class="how">Retained 3×3 plane, six seeds. Left: lifetime-damage MRE averaged over the tower. Right: signed error at the governing section. The Gaussian process is the least accurate; bilinear interpolation of the retained bins matches Stage 2 on the lifetime damage, but only Stage 2 predicts each simulation.</p></div>
       </div>
-      <div class="column">
-        <div class="box"><div id="sweep-plot"></div>
-          <p class="how">Stage 2 on OPT2: wave plane × seeds against the number of simulations. Only 3×3 with six seeds and 4×4 with six seeds stay below 1%; 3×3×6 needs about half the simulations.</p></div>
+      <div class="column is-5">
+        <div class="box"><div id="ens-plot"></div>
+          <p class="how" id="ens-note">Weights of the AutoGluon ensemble (<code>best</code> preset) chosen for the configuration above.</p></div>
       </div>
     </div>
   </div>
