@@ -12,7 +12,7 @@ Stage 2 keeps the simulated damage of the retained simulations and adds
 the surrogate prediction for every removed one, with its own weight.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Iterable, Optional
 
 import numpy as np
@@ -98,7 +98,12 @@ class CampaignErrors:
     gov_section: int
     gov_error_pct: float
     n_under: int
-    signed_pct: np.ndarray
+    signed_pct: np.ndarray = field(repr=False)
+
+    def __str__(self) -> str:
+        return (f"MRE {self.mre_pct:.2f}%, governing section "
+                f"{self.gov_section} {self.gov_error_pct:+.2f}%, "
+                f"{self.n_under}/30 sections under-predicted")
 
 
 def errors(estimate: pd.Series, reference: pd.Series) -> CampaignErrors:
