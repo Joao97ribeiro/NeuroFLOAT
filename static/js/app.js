@@ -14,41 +14,42 @@
   var tower = "Ref", view = "damage";
 
   function drawProfile() {
+    // height on x (base -> top), damage or error on y
     var t = D.towers[tower], g = t.gov, h = t.height, traces;
     if (view === "damage") {
       traces = [
-        { x: t.full, y: h, name: "Full campaign", mode: "lines",
+        { x: h, y: t.full, name: "Full campaign", mode: "lines",
           line: { color: GREY, width: 7 } },
-        { x: t.stage1, y: h, name: "Stage 1", mode: "lines",
+        { x: h, y: t.stage1, name: "Stage 1", mode: "lines",
           line: { color: NAVY, width: 2 } },
-        { x: t.stage2, y: h, name: "Stage 2", mode: "lines",
+        { x: h, y: t.stage2, name: "Stage 2", mode: "lines",
           line: { color: RED, width: 2, dash: "dot" } },
-        { x: [t.full[g]], y: [h[g]], name: "Governing section",
+        { x: [h[g]], y: [t.full[g]], name: "Governing section",
           mode: "markers", marker: { color: "#555", size: 10 } }
       ];
     } else {
       var e1 = t.stage1.map(function (v, i) { return pct(v, t.full[i]); });
       var e2 = t.stage2.map(function (v, i) { return pct(v, t.full[i]); });
       traces = [
-        { x: h.map(function () { return 0; }), y: h, name: "Full campaign",
+        { x: h, y: h.map(function () { return 0; }), name: "Full campaign",
           mode: "lines", line: { color: GREY, width: 5 } },
-        { x: e1, y: h, name: "Stage 1", mode: "lines+markers",
+        { x: h, y: e1, name: "Stage 1", mode: "lines+markers",
           line: { color: NAVY, width: 2 }, marker: { size: 4 } },
-        { x: e2, y: h, name: "Stage 2", mode: "lines+markers",
+        { x: h, y: e2, name: "Stage 2", mode: "lines+markers",
           line: { color: RED, width: 2, dash: "dot" }, marker: { size: 4 } },
-        { x: [e1[g], e2[g]], y: [h[g], h[g]], name: "Governing section",
+        { x: [h[g], h[g]], y: [e1[g], e2[g]], name: "Governing section",
           mode: "markers", marker: { color: [NAVY, RED], size: 11 } }
       ];
     }
     var lay = {
-      font: FONT, margin: { l: 60, r: 20, t: 10, b: 50 }, height: 420,
+      font: FONT, margin: { l: 70, r: 20, t: 10, b: 50 }, height: 400,
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-      xaxis: { title: view === "damage" ? "Lifetime damage D" :
-               "Signed error against the full campaign (%)",
+      xaxis: { title: "Tower height (m), base → top", range: [-3, 152],
+               showgrid: true, gridcolor: "#eee", zeroline: false },
+      yaxis: { title: view === "damage" ? "Lifetime damage D" :
+               "Error vs full campaign (%)",
                zeroline: false, showgrid: true, gridcolor: "#eee" },
-      yaxis: { title: "Tower height (m)", range: [-5, 152], showgrid: true,
-               gridcolor: "#eee" },
-      legend: { orientation: "h", y: -0.18 },
+      legend: { orientation: "h", y: -0.2 },
       hovermode: "closest"
     };
     Plotly.react("profile-plot", traces, lay, CFG);
