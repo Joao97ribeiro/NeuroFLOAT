@@ -123,7 +123,7 @@
     function err(p) { return p.map(function (v, i) { return pct(v, t.full[i]); }); }
     var tr = [{ x: t.height, y: t.height.map(function () { return 0; }),
                 name: "Full campaign (6,468)", mode: "lines",
-                line: { color: "#8a8a8a", width: 2 }, hoverinfo: "skip" }];
+                line: { color: "#000000", width: 1.5, dash: "dash" }, hoverinfo: "skip" }];
     var rows = [], missing = [];
     ORDER.forEach(function (k) {
       if (!cmp.on[k]) { return; }
