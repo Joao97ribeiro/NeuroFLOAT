@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroFLOAT: Probability-Weighted Simulation Reduction and Surrogate Reconstruction for Floating Offshore Wind Turbine Tower Fatigue</title>
+  <meta name="description" content="NeuroFLOAT cuts the fatigue campaign of a floating wind turbine tower from 6,468 to 1,188 OpenFAST simulations and reconstructs the removed wave states with a surrogate.">
+  <meta property="og:title" content="NeuroFLOAT: Probability-Weighted Simulation Reduction and Surrogate Reconstruction for Floating Offshore Wind Turbine Tower Fatigue">
+  <meta property="og:description" content="5.4x fewer OpenFAST simulations per tower, within about 1% of the full campaign at the governing section.">
+  <meta property="og:image" content="figures/overview.png">
+  <link rel="icon" type="image/png" href="figures/logo.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="static/css/style.css?v=202612040700">
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero is-light">
+  <div class="hero-body has-text-centered">
+    <div class="container is-max-desktop">
+      <img src="figures/logo.png" alt="NeuroFLOAT logo" style="max-width:420px;margin:0 auto 1.2rem;display:block;">
+      <h1 class="title is-2 publication-title" style="margin-bottom:1.5rem;">
+        NeuroFLOAT: Probability-Weighted Simulation Reduction and Surrogate Reconstruction for Floating Offshore Wind Turbine Tower Fatigue
+      </h1>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block">João Alves Ribeiro<sup>1,2,3</sup>,</span>
+        <span class="author-block">Francisco Pimenta<sup>4</sup>,</span>
+        <span class="author-block">Bruno Alves Ribeiro<sup>5,6</sup>,</span>
+        <span class="author-block">João Manuel R. S. Tavares<sup>2</sup>,</span>
+        <span class="author-block">Sérgio M. O. Tavares<sup>3</sup>,</span>
+        <span class="author-block">Faez Ahmed<sup>1</sup></span>
+      </div>
+      <div class="is-size-6 publication-affiliations" style="margin-top:0.4rem;">
+        <span><sup>1</sup>MIT</span> &nbsp;
+        <span><sup>2</sup>LAETA-INEGI, University of Porto</span> &nbsp;
+        <span><sup>3</sup>TEMA, University of Aveiro</span> &nbsp;
+        <span><sup>4</sup>CONSTRUCT, University of Porto</span> &nbsp;
+        <span><sup>5</sup>TU Delft</span> &nbsp;
+        <span><sup>6</sup>Brown University</span>
+      </div>
+
+      <div class="publication-links" style="margin-top:1.5rem;">
+        <a href="https://github.com/Joao97ribeiro/NeuroFLOAT" class="button is-rounded is-dark">
+          <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+        </a>
+        <a href="https://huggingface.co/datasets/DeCoDELab/FLOATBench" class="button is-rounded is-dark">
+          <span class="icon"><i class="fas fa-database"></i></span><span>Dataset</span>
+        </a>
+        <a href="https://joao97ribeiro.github.io/FLOAT/" class="button is-rounded is-dark">
+          <span class="icon"><i class="fas fa-water"></i></span><span>FLOAT</span>
+        </a>
+        <a href="https://joao97ribeiro.github.io/FLOATBench/" class="button is-rounded is-dark">
+          <span class="icon"><i class="fas fa-table"></i></span><span>FLOATBench</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIGHLIGHTS ============ -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <p class="has-text-centered" style="font-size:1.25rem;font-style:italic;color:#2d3748;margin-bottom:2rem;font-weight:500;">
+      How few simulations does a new floating tower design need to check its fatigue?
+    </p>
+    <figure class="image" style="margin-bottom:1.5rem;">
+      <img src="figures/overview.png" alt="NeuroFLOAT overview: Stage 1 probability-weighted reduction and Stage 2 surrogate reconstruction, verified on three towers">
+    </figure>
+
+    <h2 class="title is-3 has-text-centered" style="margin-bottom:2rem;">Paper Highlights</h2>
+    <div class="highlights">
+      <div class="box has-text-centered highlight">
+        <p class="title is-3" style="color:#294366;">5.4×</p>
+        <p class="subtitle is-6">fewer OpenFAST simulations per tower: 6,468 → 1,188</p>
+      </div>
+      <div class="box has-text-centered highlight">
+        <p class="title is-3" style="color:#294366;">+0.42 to +0.57%</p>
+        <p class="subtitle is-6">Stage 1 error at the governing section, on the conservative side</p>
+      </div>
+      <div class="box has-text-centered highlight">
+        <p class="title is-3" style="color:#b02c27;">0.43–0.48%</p>
+        <p class="subtitle is-6">Stage 2 profile-average error, with a 90% interval per simulation</p>
+      </div>
+      <div class="box has-text-centered highlight">
+        <p class="title is-3" style="color:#b02c27;">1.7 / 2.2 / 2.9×</p>
+        <p class="subtitle is-6">fewer simulations for a family of two, three and five designs</p>
+      </div>
+      <div class="box has-text-centered highlight">
+        <p class="title is-3" style="color:#7cc0cd;">3 towers</p>
+        <p class="subtitle is-6">IEA 22 MW designs, governing damage from 0.94 to 32</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABSTRACT ============ -->
+<section class="section has-background-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Abstract</h2>
+    <div class="content has-text-justified">
+      <p>Upscaling floating offshore wind turbines toward 20 MW forces new tower designs, and each candidate needs a time-domain fatigue campaign. In our previous work, <a href="https://joao97ribeiro.github.io/FLOAT/">FLOAT</a> compressed over 10<sup>6</sup> certification load cases to 6,468 simulations. <strong>NeuroFLOAT</strong> extends it in two stages. Stage 1, probability-weighted reduction, keeps all wind speeds and six seeds but only 3×3 of the 7×7 wave plane: 1,188 simulations, 5.4× fewer. At the governing section it over-predicts damage by 0.42–0.57%, on the safe side. Stage 2, surrogate reconstruction, is trained on these 1,188 simulations and predicts the removed wave states. It lowers the profile-average error to 0.43–0.48% but under-predicts at the governing section by 0.85–0.95%. This sign is systematic across seeds, refits and removed wind speeds; its size is not. Interpolating the retained states matches this accuracy, so the 5.4× comes from sampling; Stage 2 adds per-simulation predictions with a 90% interval. The budget holds on three IEA 22 MW towers, governing damage 0.94–32. With one full campaign to verify it, two designs need 1.7× fewer simulations, three 2.2× and five 2.9×. Each later iteration checks fatigue with under a fifth of the simulations and within about 1% of the full campaign, so new candidates reach evaluation faster.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Method</h2>
+    <div class="content has-text-justified">
+      <p><strong>Full campaign.</strong> Each tower is checked against DLC 1.2 (power production) over 22 wind speeds, 7 significant wave heights <em>H<sub>s</sub></em> and 7 peak periods <em>T<sub>p</sub></em>, with six turbulence seeds per condition: 6,468 OpenFAST simulations. Each run gives the bending moment at 30 tower sections, which is rainflow-counted and Miner-summed into a damage per section. The lifetime damage is the probability-weighted sum over all conditions.</p>
+      <p><strong>Stage 1, probability-weighted reduction.</strong> All wind speeds and all six seeds are kept, but only the ranks 1, 4 and 7 of <em>H<sub>s</sub></em> and <em>T<sub>p</sub></em>: a 3×3 wave plane instead of 7×7. Each retained state takes the probability of the states it replaces. This gives 22 × 3×3 × 6 = 1,188 simulations per tower.</p>
+      <p><strong>Stage 2, surrogate reconstruction.</strong> An AutoGluon ensemble is trained on the 1,188 simulations of each tower, with the wind (<em>U</em>, <em>σ<sub>U</sub></em>), the waves (<em>H<sub>s</sub></em>, <em>T<sub>p</sub></em>) and the section (height, radius, thickness) as inputs and <em>D</em><sup>1/3</sup> per realization as target. It predicts the 40 removed wave states of every wind speed (880 held-out bins per tower), which are then summed with their probabilities.</p>
+    </div>
+    <div class="columns">
+      <div class="column">
+        <figure class="image"><a href="figures/fig_grid_reduction.png"><img src="figures/fig_grid_reduction.png" alt="Lifetime-damage error against the wave-plane size"></a></figure>
+        <p class="how">Stage 1: lifetime-damage error against the full campaign when the 7×7 wave plane is reduced to k×k, at six seeds. The retained 3×3 is marked.</p>
+      </div>
+      <div class="column">
+        <figure class="image"><a href="figures/fig_sample_efficiency_grids.png"><img src="figures/fig_sample_efficiency_grids.png" alt="Lifetime-damage error by number of simulations"></a></figure>
+        <p class="how">Joint sweep of the two reduction axes on <span class="tw-opt2">OPT2</span>: lifetime-damage error by number of simulations, for Stage 1 and Stage 2.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOWERS ============ -->
+<section class="section has-background-light" id="towers">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Three Towers</h2>
+    <div class="content has-text-justified">
+      <p>The three towers share the IEA-22-280-RWT turbine, its semi-submersible platform, controller and mooring. <span class="tw-ref">REF</span> is the reference tower, with a governing damage of 32. <span class="tw-opt1">OPT1</span> and <span class="tw-opt2">OPT2</span> are fatigue-aware redesigns from <a href="https://joao97ribeiro.github.io/FLOAT/">FLOAT</a>, with governing damage 1.28 and 0.935. The simulations are the <a href="https://huggingface.co/datasets/DeCoDELab/FLOATBench">FLOATBench</a> datasets.</p>
+    </div>
+    <div class="columns is-mobile is-multiline">
+      <div class="column is-one-quarter"><figure class="image"><img src="figures/tower_geometry_damage_A.png" alt="Outer diameter along the height"></figure></div>
+      <div class="column is-one-quarter"><figure class="image"><img src="figures/tower_geometry_damage_B.png" alt="Wall thickness along the height"></figure></div>
+      <div class="column is-one-quarter"><figure class="image"><img src="figures/tower_geometry_damage_C.png" alt="Lifetime damage along the height"></figure></div>
+      <div class="column is-one-quarter"><figure class="image"><img src="figures/tower_geometry_damage_D.png" alt="Tower legend"></figure></div>
+    </div>
+    <p class="how">Geometry and lifetime damage along the height of the three IEA 22 MW towers.</p>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Verification on Three Towers</h2>
+    <div class="content has-text-justified">
+      <p>Both stages follow the lifetime-damage profile of the full campaign on all three towers. Stage 1 over-predicts the damage at the governing section by +0.42 to +0.57%, on the safe side. Stage 2 lowers the error averaged along the tower to 0.43–0.48% but under-predicts at the governing section by −0.85 to −0.95%. Both place the profile maximum at the same section as the full campaign.</p>
+    </div>
+    <div class="columns is-mobile">
+      <div class="column"><figure class="image"><img src="figures/fig_damage_stages_ref.png" alt="REF lifetime damage"></figure><p class="how has-text-centered"><span class="tw-ref">REF</span></p></div>
+      <div class="column"><figure class="image"><img src="figures/fig_damage_stages_opt1.png" alt="OPT1 lifetime damage"></figure><p class="how has-text-centered"><span class="tw-opt1">OPT1</span></p></div>
+      <div class="column"><figure class="image"><img src="figures/fig_damage_stages_opt2.png" alt="OPT2 lifetime damage"></figure><p class="how has-text-centered"><span class="tw-opt2">OPT2</span></p></div>
+    </div>
+    <figure class="image" style="max-width:640px;margin:0 auto;"><img src="figures/fig_damage_stages_legend.png" alt="Legend"></figure>
+    <p class="how">Lifetime damage along the tower from the full campaign, Stage 1 and Stage 2.</p>
+
+    <div class="columns is-mobile" style="margin-top:1.5rem;">
+      <div class="column"><figure class="image"><img src="figures/fig_validation_ref.png" alt="REF signed error"></figure><p class="how has-text-centered"><span class="tw-ref">REF</span></p></div>
+      <div class="column"><figure class="image"><img src="figures/fig_validation_opt1.png" alt="OPT1 signed error"></figure><p class="how has-text-centered"><span class="tw-opt1">OPT1</span></p></div>
+      <div class="column"><figure class="image"><img src="figures/fig_validation_opt2.png" alt="OPT2 signed error"></figure><p class="how has-text-centered"><span class="tw-opt2">OPT2</span></p></div>
+    </div>
+    <figure class="image" style="max-width:720px;margin:0 auto;"><img src="figures/fig_validation_legend.png" alt="Legend"></figure>
+    <p class="how">Signed error of Stage 1 and Stage 2 against the full campaign along the tower, with the bin-level and row-level scales as shaded bands.</p>
+  </div>
+</section>
+
+<!-- ============ USE ============ -->
+<section class="section has-background-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Using It in Design Iteration</h2>
+    <div class="content has-text-justified">
+      <p>The first design of a family still needs the full campaign, to verify the budget. Every later design inside the same family (same turbine, platform and controller) then needs 1,188 simulations instead of 6,468. For <em>n</em> designs this is 6,468 + (<em>n</em> − 1) × 1,188 simulations instead of <em>n</em> × 6,468: 1.7× fewer for two designs, 2.2× for three and 2.9× for five. The reduced campaign is a screening step: a design whose margin to the fatigue limit is below 5% goes back to the full campaign.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Resources</h2>
+    <div class="columns is-multiline">
+      <div class="column is-half">
+        <div class="box">
+          <p class="title is-5"><i class="fab fa-github"></i> &nbsp;<a href="https://github.com/Joao97ribeiro/NeuroFLOAT">NeuroFLOAT (code)</a></p>
+          <p>Reduced-campaign splits, training of the tower-specific models and the scripts behind every figure and table of the paper.</p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="box">
+          <p class="title is-5"><i class="fas fa-database"></i> &nbsp;<a href="https://huggingface.co/datasets/DeCoDELab/FLOATBench">DeCoDELab/FLOATBench (dataset)</a></p>
+          <p>The full simulation campaigns of the three towers, 30 sections each, under CC-BY-4.0.</p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="box">
+          <p class="title is-5"><i class="fas fa-water"></i> &nbsp;<a href="https://joao97ribeiro.github.io/FLOAT/">FLOAT (design framework)</a></p>
+          <p>Fatigue-aware tower design for floating wind, which produced the OPT1 and OPT2 towers and the 6,468-simulation campaign.</p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="box">
+          <p class="title is-5"><i class="fas fa-table"></i> &nbsp;<a href="https://joao97ribeiro.github.io/FLOATBench/">FLOATBench (benchmark)</a></p>
+          <p>Dataset and regime-aware benchmark of tabular surrogates for tower fatigue on the same three towers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACKNOWLEDGEMENTS ============ -->
+<section class="section has-background-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Acknowledgements</h2>
+    <div class="content has-text-justified">
+      <p>The simulations were run with <a href="https://github.com/OpenFAST/openfast">OpenFAST</a> on the <a href="https://github.com/IEAWindSystems/IEA-22-280-RWT">IEA-22-280-RWT</a> reference floating wind turbine. The surrogates use <a href="https://auto.gluon.ai">AutoGluon</a>. We thank these communities for keeping the tools open.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="content has-text-centered">
+    <p>Page template adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>. Source on <a href="https://github.com/Joao97ribeiro/NeuroFLOAT/tree/gh-pages">GitHub</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
