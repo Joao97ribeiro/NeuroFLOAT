@@ -1,0 +1,9 @@
+# Stage 1, Stage 2 aggregation and the released results (CPU only)
+absl-py==2.3.1
+huggingface_hub>=0.26.0
+numpy>=1.26
+pandas>=2.2
+# Training and prediction (scripts/train, scripts/predict) also need the
+# FLOATBench package on PYTHONPATH and its requirements:
+#   git clone https://github.com/Joao97ribeiro/FLOATBench
+#   pip install -r FLOATBench/requirements.txt   # autogluon.tabular[all]==1.5.0
