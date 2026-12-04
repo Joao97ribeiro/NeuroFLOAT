@@ -74,113 +74,96 @@
     });
   }
 
-  /* ---------- configuration explorer ---------- */
+  /* ---------- configuration comparison ---------- */
   var TEAL = "#7cc0cd", GPC = "#8f7a6e";
-  var cfg = { tower: "Ref", k: 3, ns: 6 };
+  var ORDER = ["2-6", "3-3", "3-4", "3-5", "3-6", "4-6", "5-6"];
+  var CCOL = { "2-6": "#7cc0cd", "3-3": "#d06662", "3-4": "#e3a35b", "3-5": "#8f7a6e",
+               "3-6": "#294366", "4-6": "#5a9e6f", "5-6": "#9b6fb0" };
+  var cmp = { tower: "Opt2", stage: 1, on: { "2-6": true, "3-6": true, "4-6": true } };
 
-  function findCfg(t, k, ns) {
-    return D.configs[t].filter(function (c) { return c.k === k && c.ns === ns; })[0];
+  function cfgOf(t, key) {
+    var kn = key.split("-").map(Number);
+    return D.configs[t].filter(function (c) { return c.k === kn[0] && c.ns === kn[1]; })[0];
   }
-  function card(val, lab, col, sub) {
-    return "<div class='column is-half-mobile'><p class='title is-4' style='color:" +
-      col + ";margin-bottom:0.2rem'>" + val + "</p><p class='how' style='margin:0'>" +
-      lab + (sub ? "<br><span style='color:#718096'>" + sub + "</span>" : "") + "</p></div>";
+  function label(key) {
+    var kn = key.split("-");
+    return kn[0] + "×" + kn[0] + " · " + kn[1] + " seeds";
+  }
+  function buildPicker() {
+    var box = document.getElementById("cfg-pick");
+    if (!box.querySelectorAll) { return; }
+    box.innerHTML = ORDER.map(function (k) {
+      return "<button class='button is-small is-rounded cfg-pick' data-v='" + k + "'>" + label(k) + "</button>";
+    }).join("");
+    box.querySelectorAll(".cfg-pick").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-v");
+        cmp.on[k] = !cmp.on[k];
+        if (!Object.keys(cmp.on).some(function (q) { return cmp.on[q]; })) { cmp.on["3-6"] = true; }
+        drawCfg();
+      });
+    });
+  }
+  function styleButtons() {
+    var box = document.getElementById("cfg-pick");
+    if (!box.querySelectorAll) { return; }
+    box.querySelectorAll(".cfg-pick").forEach(function (b) {
+      var k = b.getAttribute("data-v"), on = !!cmp.on[k];
+      b.classList.toggle("is-on", on);
+      b.style.background = on ? CCOL[k] : "";
+      b.style.borderColor = CCOL[k];
+    });
   }
   function drawCfg() {
-    // only 3x3 has fewer than six seeds
-    document.querySelectorAll(".cfg-ns").forEach(function (b) {
-      var ok = cfg.k === 3 || +b.getAttribute("data-v") === 6;
-      b.disabled = !ok;
-    });
-    if (cfg.k !== 3 && cfg.ns !== 6) {
-      cfg.ns = 6;
-      document.querySelectorAll(".cfg-ns").forEach(function (b) {
-        b.classList.toggle("is-dark", b.getAttribute("data-v") === "6");
-      });
-    }
-    var c = findCfg(cfg.tower, cfg.k, cfg.ns);
-    var red = D.full_sims / c.sims;
-    var html = card(c.sims.toLocaleString("en-US"), "simulations per tower", INK,
-                    red.toFixed(1) + "× fewer than 6,468");
-    html += card(c.s1.toFixed(2) + "%", "Stage 1 MRE", NAVY, "physics only");
-    html += card(c.bil.toFixed(2) + "%", "Bilinear MRE", "#4a9aa8",
-                 "gov. " + fmt(c.bil_gov, 2) + "%, " + c.bil_neg + "/30 under");
-    html += card(c.s2 === null ? "–" : c.s2.toFixed(2) + "%", "Stage 2 MRE", RED,
-                 c.s2 === null ? "not fitted for this case" : "Stage 1 + surrogate");
-    document.getElementById("cfg-cards").innerHTML = html;
-    var retained = cfg.k === 3 && cfg.ns === 6;
-    var note;
-    if (retained) {
-      note = "The retained scheme: Stage 1 stays within about 1% and over-predicts at all 30 sections on the three towers.";
-    } else if (cfg.ns < 6) {
-      var sd = D.seeds[cfg.ns][cfg.tower];
-      note = "These are seeds S1 to S" + cfg.ns + ". Over all subsets of " + cfg.ns +
-        " seeds the Stage 1 MRE on this tower is " + sd[0].toFixed(2) + "% on average and up to " +
-        sd[2].toFixed(2) + "% for the worst draw, so the result depends on which seeds are run.";
-    } else if (cfg.k < 3) {
-      note = "Too coarse: Stage 1 is above 1% on OPT1 and OPT2 (1.60% and 1.71%).";
-    } else {
-      note = "More accurate, but " + (c.sims - 1188).toLocaleString("en-US") +
-        " more simulations than the retained 3\u00d73 with six seeds.";
-    }
-    document.getElementById("cfg-note").innerHTML = note;
-
-    // error along the tower of the chosen campaign, against the retained one
-    var t = D.towers[cfg.tower], P = D.cfg_profiles[cfg.tower];
-    var pr = P[cfg.k + "-" + cfg.ns], base = P["3-6"];
+    // Stage 2 exists for every campaign on OPT2, only for 3x3 with six seeds on REF and OPT1
+    styleButtons();
+    var t = D.towers[cmp.tower], P = D.cfg_profiles[cmp.tower];
     function err(p) { return p.map(function (v, i) { return pct(v, t.full[i]); }); }
-    var name = cfg.k + "\u00d7" + cfg.k + ", " + cfg.ns + " seeds";
     var tr = [{ x: t.height, y: t.height.map(function () { return 0; }),
-                name: "Full campaign (6,468 simulations)", mode: "lines",
+                name: "Full campaign (6,468)", mode: "lines",
                 line: { color: "#8a8a8a", width: 2 }, hoverinfo: "skip" }];
-    if (!retained) {
-      tr.push({ x: t.height, y: err(base.s1), name: "Retained 3\u00d73, 6 seeds: Stage 1",
-                mode: "lines", line: { color: NAVY, width: 1.5, dash: "dash" }, opacity: 0.35 });
-    }
-    tr.push({ x: t.height, y: err(pr.s1), name: name + ": Stage 1",
-              mode: "lines+markers", line: { color: NAVY, width: 2.5 }, marker: { size: 4 } });
-    if (pr.s2) {
-      tr.push({ x: t.height, y: err(pr.s2), name: name + ": Stage 2",
-                mode: "lines+markers", line: { color: RED, width: 2.5, dash: "dot" },
-                marker: { size: 4 } });
-    }
+    var rows = [], missing = [];
+    ORDER.forEach(function (k) {
+      if (!cmp.on[k]) { return; }
+      var c = cfgOf(cmp.tower, k), pr = P[k];
+      rows.push([k, c]);
+      var prof = cmp.stage === 2 ? pr.s2 : pr.s1;
+      if (!prof) { missing.push(label(k)); return; }
+      tr.push({ x: t.height, y: err(prof), name: label(k) + " (" + c.sims.toLocaleString("en-US") + ")",
+                mode: "lines", line: { color: CCOL[k], width: k === "3-6" ? 3.5 : 2,
+                                       dash: cmp.stage === 2 ? "dot" : "solid" },
+                hovertemplate: "%{x:.0f} m: %{y:+.2f}%<extra>" + label(k) + "</extra>" });
+    });
     Plotly.react("cfg-plot", tr, {
       font: FONT, margin: { l: 70, r: 20, t: 10, b: 50 }, height: 360,
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-      xaxis: { title: "Tower height (m), base \u2192 top", range: [-3, 152],
+      xaxis: { title: "Tower height (m), base → top", range: [-3, 152],
                gridcolor: "#eee", zeroline: false },
-      yaxis: { title: "Error vs full campaign (%)", gridcolor: "#eee", zeroline: false },
+      yaxis: { title: "Stage " + cmp.stage + " error vs full campaign (%)",
+               gridcolor: "#eee", zeroline: false },
       legend: { orientation: "h", y: -0.28 }
     }, CFG);
     document.getElementById("cfg-plot-title").innerHTML =
-      "Error along the <span class='tw-" + cfg.tower.toLowerCase() + "'>" +
-      cfg.tower.toUpperCase() + "</span> tower with " + name +
-      " (" + c.sims.toLocaleString("en-US") + " simulations)" +
-      (retained ? "" : ", against the retained scheme (faint dashed)") +
-      ". Above zero is conservative.";
-    drawEns();
-  }
-
-  /* ---------- seeds ---------- */
-  function drawSeeds() {
-    var ns = [1, 2, 3, 4, 5, 6], tr = [], off = { Ref: -0.12, Opt1: 0, Opt2: 0.12 };
-    ["Ref", "Opt1", "Opt2"].forEach(function (t) {
-      var m = ns.map(function (n) { return D.seeds[n][t][0]; });
-      tr.push({ x: ns.map(function (n) { return n + off[t]; }), y: m, name: t.toUpperCase(),
-                mode: "lines+markers", line: { color: TCOL[t], width: 2 }, marker: { size: 7 },
-                error_y: { type: "data", symmetric: false,
-                           array: ns.map(function (n) { return D.seeds[n][t][2] - D.seeds[n][t][0]; }),
-                           arrayminus: ns.map(function (n) { return D.seeds[n][t][0] - D.seeds[n][t][1]; }),
-                           color: TCOL[t], thickness: 1.2, width: 3 },
-                hovertemplate: "%{y:.2f}%<extra>" + t.toUpperCase() + "</extra>" });
+      "Stage " + cmp.stage + " error along the <span class='tw-" + cmp.tower.toLowerCase() + "'>" +
+      cmp.tower.toUpperCase() + "</span> tower. Above zero is conservative.";
+    var html = "<thead><tr><th>Campaign</th><th>Simulations</th><th>Fewer than full</th>" +
+      "<th style='color:" + NAVY + "'>Stage 1 MRE</th><th style='color:#4a9aa8'>Bilinear MRE</th>" +
+      "<th style='color:" + RED + "'>Stage 2 MRE</th></tr></thead><tbody>";
+    rows.forEach(function (r) {
+      var k = r[0], c = r[1];
+      html += "<tr class='" + (k === "3-6" ? "is-kept" : "") + "'><td><span style='color:" + CCOL[k] +
+        "'>●</span> " + label(k) + (k === "3-6" ? " (kept)" : "") + "</td><td>" +
+        c.sims.toLocaleString("en-US") + "</td><td>" + (D.full_sims / c.sims).toFixed(1) + "×</td><td>" +
+        c.s1.toFixed(2) + "%</td><td>" + c.bil.toFixed(2) + "%</td><td>" +
+        (c.s2 === null ? "–" : c.s2.toFixed(2) + "%") + "</td></tr>";
     });
-    Plotly.react("seed-plot", tr, {
-      font: FONT, margin: { l: 60, r: 20, t: 10, b: 50 }, height: 330,
-      paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-      xaxis: { title: "Seeds per bin (3×3 plane)", tickvals: ns },
-      yaxis: { title: "Stage 1 MRE (%)", rangemode: "tozero", gridcolor: "#eee" },
-      legend: { orientation: "h", y: -0.25 }
-    }, CFG);
+    document.getElementById("cfg-table").innerHTML = html + "</tbody>";
+    document.getElementById("cfg-note").innerHTML =
+      (missing.length ? "No Stage 2 model for " + missing.join(", ") +
+       " on this tower (models were trained for 3×3 with six seeds on all towers and for every campaign on OPT2). " : "") +
+      "3×3 with six seeds is the smallest campaign that keeps Stage 1 within about 1% and on the safe side at every section of all three towers; " +
+      "with fewer seeds the result also depends on which seeds are drawn.";
+    drawEns();
   }
 
   /* ---------- surrogates ---------- */
@@ -208,13 +191,7 @@
   }
 
   function drawEns() {
-    var key = cfg.tower + " " + cfg.k + "x" + cfg.k + " " + cfg.ns, e = D.ensembles[key];
-    var note = document.getElementById("ens-note");
-    if (!e) {
-      Plotly.purge("ens-plot");
-      note.innerHTML = "No Stage 2 model was trained for this configuration. Models were trained for the retained 3×3 with six seeds on all towers, and for the sweep on <span class='tw-opt2'>OPT2</span>.";
-      return;
-    }
+    var t = cmp.tower, e = D.ensembles[t + " 3x3 6"];
     var names = Object.keys(e).sort(function (a, b) { return e[b] - e[a]; });
     var MC = { CatBoost: "#294366", LightGBM: "#7cc0cd", XGBoost: "#8f7a6e",
                RandomForest: "#9aa3ab", NeuralNetTorch: "#b02c27" };
@@ -225,12 +202,11 @@
       hovertemplate: "%{label}: %{percent}<extra></extra>" }], {
       font: FONT, margin: { l: 10, r: 10, t: 10, b: 10 }, height: 300,
       paper_bgcolor: "rgba(0,0,0,0)", legend: { orientation: "h", y: -0.05 },
-      annotations: [{ text: cfg.k + "×" + cfg.k + "<br>" + cfg.ns + " seeds",
-                      showarrow: false, font: { size: 13 } }]
+      annotations: [{ text: t.toUpperCase(), showarrow: false, font: { size: 14 } }]
     }, CFG);
-    note.innerHTML = "Members of the AutoGluon ensemble (<code>best</code> preset) for " +
-      "<span class='tw-" + cfg.tower.toLowerCase() + "'>" + cfg.tower.toUpperCase() + "</span>, " +
-      cfg.k + "×" + cfg.k + " with " + cfg.ns + " seeds. Gradient-boosted trees (CatBoost) carry most of the weight.";
+    document.getElementById("ens-note").innerHTML =
+      "Members of the Stage 2 AutoGluon ensemble (<code>best</code> preset) of <span class='tw-" +
+      t.toLowerCase() + "'>" + t.toUpperCase() + "</span>, 3×3 with six seeds. Gradient-boosted trees (CatBoost) carry most of the weight.";
   }
 
   /* ---------- tower geometry ---------- */
@@ -301,9 +277,9 @@
   document.addEventListener("DOMContentLoaded", function () {
     bindButtons("tower-btn", "data-tower", function (v) { tower = v; drawProfile(); });
     bindButtons("view-btn", "data-view", function (v) { view = v; drawProfile(); });
-    bindButtons("cfg-tower", "data-v", function (v) { cfg.tower = v; drawCfg(); });
-    bindButtons("cfg-k", "data-v", function (v) { cfg.k = +v; drawCfg(); });
-    bindButtons("cfg-ns", "data-v", function (v) { cfg.ns = +v; drawCfg(); });
+    bindButtons("cfg-tower", "data-v", function (v) { cmp.tower = v; drawCfg(); });
+    bindButtons("cfg-stage", "data-v", function (v) { cmp.stage = +v; drawCfg(); });
+    buildPicker();
     document.getElementById("family-n").addEventListener("input", drawFamily);
     drawProfile(); drawCfg(); drawSurr(); drawFamily(); drawTowers();
   });

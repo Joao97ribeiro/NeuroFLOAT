@@ -11,10 +11,10 @@
   <link rel="icon" type="image/png" href="figures/logo.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="static/css/style.css?v=202612041700">
+  <link rel="stylesheet" href="static/css/style.css?v=202612041800">
   <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script defer src="static/js/data.js?v=202612041700"></script>
-  <script defer src="static/js/app.js?v=202612041700"></script>
+  <script defer src="static/js/data.js?v=202612041800"></script>
+  <script defer src="static/js/app.js?v=202612041800"></script>
 <style>
 .nf-nav{border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:30;}
 .nf-nav .navbar-item{font-size:0.9rem;color:#2d3748;}
@@ -26,6 +26,9 @@
 .nf-controls .buttons{margin-bottom:0 !important;}
 .nf-controls .buttons .button{margin-bottom:0 !important;}
 html{scroll-padding-top:3.5rem;}
+.nf-cmp td,.nf-cmp th{text-align:center;font-size:0.85rem;}
+.nf-cmp tr.is-kept{background:#eef2f8;font-weight:600;}
+.cfg-pick.is-on{color:#fff !important;}
 </style>
 </head>
 <body>
@@ -149,33 +152,26 @@ html{scroll-padding-top:3.5rem;}
 <section class="section" id="budget">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Why 3×3 and Six Seeds?</h2>
-    <p class="subtitle is-6">Try smaller or larger campaigns than the one we kept. Choose a tower, a wave plane and a number of seeds (all 22 wind speeds are always kept): the cards give the error averaged over the tower and the plot shows where along the tower it comes from.</p>
-    <div class="buttons has-addons is-centered" style="margin-bottom:0.4rem;">
-      <button class="button is-small is-rounded cfg-tower is-dark" data-v="Ref">REF</button>
-      <button class="button is-small is-rounded cfg-tower" data-v="Opt1">OPT1</button>
-      <button class="button is-small is-rounded cfg-tower" data-v="Opt2">OPT2</button>
+    <p class="subtitle is-6">Compare the retained campaign (3×3 wave plane, six seeds) with smaller and larger ones. All 22 wind speeds are always kept. The plot shows the error along the tower; the table, the error averaged over it.</p>
+    <div class="nf-controls">
+      <div class="buttons has-addons">
+        <button class="button is-small cfg-tower" data-v="Ref">REF</button>
+        <button class="button is-small cfg-tower" data-v="Opt1">OPT1</button>
+        <button class="button is-small cfg-tower is-dark" data-v="Opt2">OPT2</button>
+      </div>
+      <div class="buttons has-addons">
+        <button class="button is-small cfg-stage is-dark" data-v="1">Stage 1</button>
+        <button class="button is-small cfg-stage" data-v="2">Stage 2</button>
+      </div>
     </div>
-    <div class="buttons has-addons is-centered" style="margin-bottom:0.4rem;">
-      <span class="button is-small is-static">Wave plane</span>
-      <button class="button is-small cfg-k" data-v="2">2×2</button>
-      <button class="button is-small cfg-k is-dark" data-v="3">3×3</button>
-      <button class="button is-small cfg-k" data-v="4">4×4</button>
-      <button class="button is-small cfg-k" data-v="5">5×5</button>
-    </div>
-    <div class="buttons has-addons is-centered">
-      <span class="button is-small is-static">Seeds</span>
-      <button class="button is-small cfg-ns" data-v="3">3</button>
-      <button class="button is-small cfg-ns" data-v="4">4</button>
-      <button class="button is-small cfg-ns" data-v="5">5</button>
-      <button class="button is-small cfg-ns is-dark" data-v="6">6</button>
-    </div>
+    <p class="how has-text-centered" style="margin-bottom:0.3rem;">Campaigns to compare (wave plane × seeds), click to add or remove:</p>
+    <div class="buttons is-centered" id="cfg-pick"></div>
     <div class="box">
-      <div class="columns is-mobile is-multiline has-text-centered" id="cfg-cards"></div>
-      <p class="how has-text-centered" id="cfg-note"></p>
-      <p class="title is-6 has-text-centered" id="cfg-plot-title" style="margin:1.2rem 0 0.2rem;"></p>
+      <p class="title is-6 has-text-centered" id="cfg-plot-title" style="margin-bottom:0.2rem;"></p>
       <div id="cfg-plot"></div>
+      <div class="table-container"><table class="table is-narrow is-fullwidth nf-cmp" id="cfg-table"></table></div>
+      <p class="how" id="cfg-note"></p>
     </div>
-
   </div>
 </section>
 
