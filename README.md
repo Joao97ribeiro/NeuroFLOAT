@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/figures/logo.png" alt="NeuroFLOAT" width="500"/>
+</p>
+
 # NeuroFLOAT: Probability-Weighted Simulation Reduction and Surrogate Reconstruction for Floating Offshore Wind Turbine Tower Fatigue
 
 <p align="center">
