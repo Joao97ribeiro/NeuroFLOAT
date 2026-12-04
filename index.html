@@ -11,7 +11,10 @@
   <link rel="icon" type="image/png" href="figures/logo.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="static/css/style.css?v=202612040700">
+  <link rel="stylesheet" href="static/css/style.css?v=202612040800">
+  <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script defer src="static/js/data.js?v=202612040800"></script>
+  <script defer src="static/js/app.js?v=202612040800"></script>
 </head>
 <body>
 
@@ -168,12 +171,55 @@
   </div>
 </section>
 
+
+<!-- ============ INTERACTIVE ============ -->
+<section class="section has-background-light" id="explore">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Explore the Profiles</h2>
+    <p class="subtitle is-6">Lifetime damage along each tower from the full campaign (6,468 simulations), Stage 1 (1,188 simulations) and Stage 2 (Stage 1 plus the surrogate). Hover for the values of each section.</p>
+    <div class="buttons has-addons is-centered" style="margin-bottom:0.5rem;">
+      <button class="button is-small is-rounded tower-btn is-dark" data-tower="Ref">REF</button>
+      <button class="button is-small is-rounded tower-btn" data-tower="Opt1">OPT1</button>
+      <button class="button is-small is-rounded tower-btn" data-tower="Opt2">OPT2</button>
+    </div>
+    <div class="buttons has-addons is-centered">
+      <button class="button is-small is-rounded view-btn is-dark" data-view="damage">Damage</button>
+      <button class="button is-small is-rounded view-btn" data-view="error">Signed error</button>
+    </div>
+    <div class="box"><div id="profile-plot"></div>
+      <p id="profile-note" class="how has-text-centered"></p></div>
+
+    <h3 class="title is-4" style="margin-top:2rem;">How Small Can the Campaign Be?</h3>
+    <div class="columns">
+      <div class="column">
+        <div class="box"><div id="budget-plot"></div>
+          <p class="how">Stage 1: lifetime-damage MRE when the 7×7 wave plane is reduced to k×k, with all wind speeds and six seeds. 3×3 is the smallest plane within about 1% on all three towers.</p></div>
+      </div>
+      <div class="column">
+        <div class="box"><div id="sweep-plot"></div>
+          <p class="how">Stage 2 on OPT2: wave plane × seeds against the number of simulations. Only 3×3 with six seeds and 4×4 with six seeds stay below 1%; 3×3×6 needs about half the simulations.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ USE ============ -->
 <section class="section has-background-light">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Using It in Design Iteration</h2>
     <div class="content has-text-justified">
       <p>The first design of a family still needs the full campaign, to verify the budget. Every later design inside the same family (same turbine, platform and controller) then needs 1,188 simulations instead of 6,468. For <em>n</em> designs this is 6,468 + (<em>n</em> − 1) × 1,188 simulations instead of <em>n</em> × 6,468: 1.7× fewer for two designs, 2.2× for three and 2.9× for five. The reduced campaign is a screening step: a design whose margin to the fatigue limit is below 5% goes back to the full campaign.</p>
+    </div>
+    <div class="box">
+      <p class="has-text-centered" style="margin-bottom:0.6rem;">Designs in the family: <b id="family-n-label">3</b></p>
+      <input id="family-n" type="range" min="1" max="10" value="3" style="width:100%;">
+      <div class="columns is-mobile has-text-centered" style="margin-top:1rem;">
+        <div class="column"><p class="title is-5" id="family-full" style="color:#8f8f8f;"></p><p class="how">simulations, full campaign every time</p></div>
+        <div class="column"><p class="title is-5" id="family-nf" style="color:#294366;"></p><p class="how">simulations with NeuroFLOAT</p></div>
+        <div class="column"><p class="title is-5" id="family-ratio" style="color:#b02c27;"></p><p class="how">fewer simulations</p></div>
+        <div class="column"><p class="title is-5" id="family-saved" style="color:#7cc0cd;"></p><p class="how">simulations saved</p></div>
+      </div>
+      <div id="family-plot"></div>
     </div>
   </div>
 </section>
