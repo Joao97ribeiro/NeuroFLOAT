@@ -68,6 +68,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--paper_dir", required=True)
     ap.add_argument("--out", default="static/js/data.js")
+    ap.add_argument("--cfg_profiles", required=True,
+                    help="Stage 1/2 profiles per configuration, from the "
+                    "NeuroFLOAT repo (neurofloat.stage1_profile and "
+                    "results/stage2/stage2.json)")
     a = ap.parse_args()
     prop = json.load(open(os.path.join(a.paper_dir, "_propagation_towers.json")))
     quad = json.load(open(os.path.join(a.paper_dir, "notes", "revision_E",
@@ -93,7 +97,8 @@ def main():
                                       "bil_neg", "s1", "s2"], c))
                             for c in CONFIGS[t]] for t in TOWERS},
             "seeds": SEEDS, "surrogates": SURROGATES,
-            "ensembles": ENSEMBLES}
+            "ensembles": ENSEMBLES,
+            "cfg_profiles": json.load(open(a.cfg_profiles))}
     with open(a.out, "w", encoding="utf-8") as f:
         f.write("window.NF_DATA = " + json.dumps(data, separators=(",", ":"))
                 + ";\n")

@@ -125,28 +125,25 @@
     }
     document.getElementById("cfg-note").innerHTML = note;
 
-    var rows = D.configs[cfg.tower].slice().sort(function (a, b) { return a.sims - b.sims; });
-    var lab = rows.map(function (r) { return r.k + "×" + r.k + ", " + r.ns + " seeds"; });
-    var sel = rows.map(function (r) { return r.k === cfg.k && r.ns === cfg.ns; });
-    function tr(key, name, col, dash) {
-      return { x: rows.map(function (r) { return r.sims; }),
-               y: rows.map(function (r) { return r[key]; }), text: lab, name: name,
-               mode: "markers", type: "scatter",
-               marker: { color: col, size: sel.map(function (q) { return q ? 15 : 9; }),
-                         line: { color: sel.map(function (q) { return q ? INK : col; }), width: 1.5 },
-                         symbol: dash },
-               hovertemplate: "%{text}<br>%{x} simulations<br>" + name + " %{y:.2f}%<extra></extra>" };
+    // lifetime-damage curve of the chosen configuration
+    var t = D.towers[cfg.tower], pr = D.cfg_profiles[cfg.tower][cfg.k + "-" + cfg.ns];
+    var tr = [
+      { x: t.height, y: t.full, name: "Full campaign (6,468)", mode: "lines",
+        line: { color: GREY, width: 7 } },
+      { x: t.height, y: pr.s1, name: "Stage 1 (" + c.sims.toLocaleString("en-US") + ")",
+        mode: "lines", line: { color: NAVY, width: 2 } }
+    ];
+    if (pr.s2) {
+      tr.push({ x: t.height, y: pr.s2, name: "Stage 2", mode: "lines",
+                line: { color: RED, width: 2, dash: "dot" } });
     }
-    Plotly.react("cfg-plot", [tr("s1", "Stage 1", NAVY, "circle"),
-                              tr("bil", "Bilinear", TEAL, "diamond"),
-                              tr("s2", "Stage 2", RED, "square")], {
-      font: FONT, margin: { l: 60, r: 20, t: 10, b: 50 }, height: 330,
+    Plotly.react("cfg-plot", tr, {
+      font: FONT, margin: { l: 70, r: 20, t: 10, b: 50 }, height: 340,
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-      xaxis: { title: "Simulations per tower", gridcolor: "#eee" },
-      yaxis: { title: "Lifetime-damage MRE (%)", rangemode: "tozero", gridcolor: "#eee" },
-      shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 1, y1: 1,
-                 line: { color: "#999", dash: "dash", width: 1 } }],
-      legend: { orientation: "h", y: -0.25 }
+      xaxis: { title: "Tower height (m), base \u2192 top", range: [-3, 152],
+               gridcolor: "#eee", zeroline: false },
+      yaxis: { title: "Lifetime damage D", gridcolor: "#eee", zeroline: false },
+      legend: { orientation: "h", y: -0.25 }, hovermode: "x unified"
     }, CFG);
     drawEns();
   }
@@ -232,6 +229,12 @@
     document.getElementById("family-nf").textContent = nf.toLocaleString("en-US");
     document.getElementById("family-ratio").textContent = (full / nf).toFixed(2) + "×";
     document.getElementById("family-saved").textContent = (full - nf).toLocaleString("en-US");
+    var hrs = full - nf;   // about one CPU-hour per 1,000 s OpenFAST run
+    document.getElementById("family-time").textContent =
+      hrs.toLocaleString("en-US") + " h";
+    document.getElementById("family-time-sub").textContent =
+      "\u2248 " + (hrs / 24 / 365).toFixed(1) + " CPU-years, or " +
+      Math.round(hrs / 64 / 24) + " days on a 64-core machine";
     var xs = [], a = [], b = [];
     for (var i = 1; i <= 10; i++) {
       xs.push(i); a.push(i * D.full_sims);
@@ -259,6 +262,6 @@
     bindButtons("cfg-k", "data-v", function (v) { cfg.k = +v; drawCfg(); });
     bindButtons("cfg-ns", "data-v", function (v) { cfg.ns = +v; drawCfg(); });
     document.getElementById("family-n").addEventListener("input", drawFamily);
-    drawProfile(); drawCfg(); drawSeeds(); drawSurr(); drawFamily();
+    drawProfile(); drawCfg(); drawSurr(); drawFamily();
   });
 })();

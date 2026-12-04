@@ -180,8 +180,6 @@ html{scroll-padding-top:3.5rem;}
       <div id="cfg-plot"></div>
     </div>
 
-    <div class="box"><p class="title is-6" style="margin-bottom:0.3rem;">Fewer seeds: it depends on which ones</p><div id="seed-plot"></div>
-      <p class="how">Stage 1 error of the 3×3 plane with 1 to 6 seeds: mean over all subsets, bar from the best to the worst subset. Below six seeds the result depends on the draw, so all six are kept.</p></div>
   </div>
 </section>
 
@@ -207,7 +205,7 @@ html{scroll-padding-top:3.5rem;}
 <section class="section" id="family">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Savings for a Design Family</h2>
-    <p class="subtitle is-6">The first design needs the full campaign to verify the budget; every later design of the family (same turbine, platform and controller) needs 1,188 simulations. A design within 5% of its fatigue limit goes back to the full campaign.</p>
+    <p class="subtitle is-6">The first design needs the full campaign to verify the budget; every later design of the family (same turbine, platform and controller) needs 1,188 simulations. A design within 5% of its fatigue limit goes back to the full campaign. Each OpenFAST run (1,000 s) takes about one CPU-hour.</p>
     <div class="box">
       <p class="has-text-centered" style="margin-bottom:0.6rem;">Designs in the family: <b id="family-n-label">3</b></p>
       <input id="family-n" type="range" min="1" max="10" value="3" style="width:100%;">
@@ -216,6 +214,7 @@ html{scroll-padding-top:3.5rem;}
         <div class="column"><p class="title is-5" id="family-nf" style="color:#294366;"></p><p class="how">simulations with NeuroFLOAT</p></div>
         <div class="column"><p class="title is-5" id="family-ratio" style="color:#b02c27;"></p><p class="how">fewer simulations</p></div>
         <div class="column"><p class="title is-5" id="family-saved" style="color:#7cc0cd;"></p><p class="how">simulations saved</p></div>
+        <div class="column"><p class="title is-5" id="family-time" style="color:#2d3748;"></p><p class="how">CPU time saved<br><span id="family-time-sub" style="color:#718096;"></span></p></div>
       </div>
       <div id="family-plot"></div>
     </div>
