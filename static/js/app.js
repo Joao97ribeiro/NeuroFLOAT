@@ -235,31 +235,31 @@
 
   /* ---------- tower geometry ---------- */
   function drawTowers() {
+    // height on the vertical axis, as in the paper figure
     var T = ["Ref", "Opt1", "Opt2"], tr = [];
-    var DASH = { Ref: "solid", Opt1: "solid", Opt2: "solid" };
-    T.forEach(function (t, q) {
+    T.forEach(function (t) {
       var h = D.towers[t].height, G = D.geometry[t];
       [["diameter_m", "x", "y", " m"], ["thickness_mm", "x2", "y2", " mm"]].forEach(function (a) {
-        tr.push({ x: h, y: G[a[0]], xaxis: a[1], yaxis: a[2], name: t.toUpperCase(),
+        tr.push({ y: h, x: G[a[0]], xaxis: a[1], yaxis: a[2], name: t.toUpperCase(),
                   legendgroup: t, showlegend: a[0] === "diameter_m", mode: "lines",
-                  line: { color: TCOL[t], width: 2.5, dash: DASH[t] },
-                  hovertemplate: "%{x:.1f} m: %{y:.2f}" + a[3] + "<extra>" + t.toUpperCase() + "</extra>" });
+                  line: { color: TCOL[t], width: 2.5 },
+                  hovertemplate: "%{y:.1f} m: %{x:.2f}" + a[3] + "<extra>" + t.toUpperCase() + "</extra>" });
       });
-      tr.push({ x: h, y: D.towers[t].full, xaxis: "x3", yaxis: "y3", name: t.toUpperCase(),
+      tr.push({ y: h, x: D.towers[t].full, xaxis: "x3", yaxis: "y3", name: t.toUpperCase(),
                 legendgroup: t, showlegend: false, mode: "lines",
                 line: { color: TCOL[t], width: 2.5 },
-                hovertemplate: "%{x:.1f} m: D = %{y:.3f}<extra>" + t.toUpperCase() + "</extra>" });
+                hovertemplate: "%{y:.1f} m: D = %{x:.3f}<extra>" + t.toUpperCase() + "</extra>" });
     });
-    var ax = { title: "Height (m)", gridcolor: "#eee", zeroline: false, range: [-3, 152] };
+    var ay = { gridcolor: "#eee", zeroline: false, range: [-3, 152] };
     Plotly.react("tower-plot", tr, {
-      font: FONT, margin: { l: 55, r: 15, t: 40, b: 50 }, height: 340,
+      font: FONT, margin: { l: 60, r: 15, t: 40, b: 50 }, height: 420,
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
       grid: { rows: 1, columns: 3, pattern: "independent" },
-      xaxis: ax, xaxis2: ax, xaxis3: ax,
-      yaxis: { title: "Outer diameter (m)", gridcolor: "#eee" },
-      yaxis2: { title: "Wall thickness (mm)", gridcolor: "#eee" },
-      yaxis3: { title: "Lifetime damage D (log)", type: "log", gridcolor: "#eee" },
-      legend: { orientation: "h", x: 0.5, xanchor: "center", y: 1.18 }
+      yaxis: Object.assign({ title: "Height (m)" }, ay), yaxis2: ay, yaxis3: ay,
+      xaxis: { title: "Outer diameter (m)", gridcolor: "#eee" },
+      xaxis2: { title: "Wall thickness (mm)", gridcolor: "#eee" },
+      xaxis3: { title: "Lifetime damage D (log)", type: "log", gridcolor: "#eee" },
+      legend: { orientation: "h", x: 0.5, xanchor: "center", y: 1.14 }
     }, CFG);
   }
 
