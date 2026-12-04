@@ -77,8 +77,10 @@
   /* ---------- configuration comparison ---------- */
   var TEAL = "#7cc0cd", GPC = "#8f7a6e";
   var ORDER = ["2-6", "3-3", "3-4", "3-5", "3-6", "4-6", "5-6"];
-  var CCOL = { "2-6": "#7cc0cd", "3-3": "#d06662", "3-4": "#e3a35b", "3-5": "#8f7a6e",
-               "3-6": "#294366", "4-6": "#5a9e6f", "5-6": "#9b6fb0" };
+  // paper palette: coarse-to-fine ramp (RAMP6 of paper_style.py) by number of
+  // simulations, ink for the retained campaign
+  var CCOL = { "2-6": "#b02c27", "3-3": "#d06662", "3-4": "#8f7a6e", "3-5": "#9aa3ab",
+               "3-6": "#333333", "4-6": "#7cc0cd", "5-6": "#294366" };
   var cmp = { tower: "Opt2", stage: 1, on: { "2-6": true, "3-6": true, "4-6": true } };
 
   function cfgOf(t, key) {
