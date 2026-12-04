@@ -19,7 +19,7 @@
     if (view === "damage") {
       traces = [
         { x: h, y: t.full, name: "Full campaign", mode: "lines",
-          line: { color: GREY, width: 7 } },
+          line: { color: "#8a8a8a", width: 2 } },
         { x: h, y: t.stage1, name: "Stage 1", mode: "lines",
           line: { color: NAVY, width: 2 } },
         { x: h, y: t.stage2, name: "Stage 2", mode: "lines",
@@ -32,7 +32,7 @@
       var e2 = t.stage2.map(function (v, i) { return pct(v, t.full[i]); });
       traces = [
         { x: h, y: h.map(function () { return 0; }), name: "Full campaign",
-          mode: "lines", line: { color: GREY, width: 5 } },
+          mode: "lines", line: { color: "#8a8a8a", width: 2 } },
         { x: h, y: e1, name: "Stage 1", mode: "lines+markers",
           line: { color: NAVY, width: 2 }, marker: { size: 4 } },
         { x: h, y: e2, name: "Stage 2", mode: "lines+markers",
@@ -132,7 +132,7 @@
     var name = cfg.k + "\u00d7" + cfg.k + ", " + cfg.ns + " seeds";
     var tr = [{ x: t.height, y: t.height.map(function () { return 0; }),
                 name: "Full campaign (6,468 simulations)", mode: "lines",
-                line: { color: GREY, width: 5 }, hoverinfo: "skip" }];
+                line: { color: "#8a8a8a", width: 2 }, hoverinfo: "skip" }];
     if (!retained) {
       tr.push({ x: t.height, y: err(base.s1), name: "Retained 3\u00d73, 6 seeds: Stage 1",
                 mode: "lines", line: { color: NAVY, width: 1.5, dash: "dash" }, opacity: 0.35 });
