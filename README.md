@@ -33,6 +33,13 @@ With one full campaign to verify the budget, a family of two designs needs
   <img src="docs/figures/overview.png" alt="NeuroFLOAT overview" width="900"/>
 </p>
 
+<p align="center">
+  <a href="https://joao97ribeiro.github.io/NeuroFLOAT/#video">
+    <img src="docs/figures/video_thumb.jpg" alt="Watch the NeuroFLOAT explainer video" width="640"/>
+  </a>
+  <br><em>Watch the explainer video (under three minutes)</em>
+</p>
+
 ### Authors
 - **João Alves Ribeiro** (corresponding; MIT, University of Porto, University of Aveiro)
 - **Francisco Pimenta** (University of Porto)
