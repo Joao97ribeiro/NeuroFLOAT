@@ -58,6 +58,9 @@ html{scroll-padding-top:3.5rem;}
       </div>
 
       <div class="publication-links" style="margin-top:1.5rem;">
+        <a href="#video" class="button is-rounded is-dark">
+          <span class="icon"><i class="fas fa-play"></i></span><span>Video</span>
+        </a>
         <a href="https://github.com/Joao97ribeiro/NeuroFLOAT" class="button is-rounded is-dark">
           <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
         </a>
@@ -78,6 +81,7 @@ html{scroll-padding-top:3.5rem;}
 
 <nav class="navbar is-white nf-nav" role="navigation">
   <div class="navbar-menu is-active" style="justify-content:center;display:flex;flex-wrap:wrap;">
+    <a class="navbar-item" href="#video">Video</a>
     <a class="navbar-item" href="#idea">Idea</a>
     <a class="navbar-item" href="#results">Results</a>
     <a class="navbar-item" href="#budget">Why 3×3 and six seeds</a>
@@ -90,6 +94,13 @@ html{scroll-padding-top:3.5rem;}
 <!-- ============ IDEA ============ -->
 <section class="section" id="idea">
   <div class="container is-max-desktop">
+    <figure id="video" style="margin:0 0 2rem;">
+      <video controls preload="metadata" playsinline poster="static/videos/neurofloat_poster.jpg"
+             style="width:100%;border-radius:8px;display:block;background:#000;">
+        <source src="static/videos/neurofloat_explainer.mp4" type="video/mp4">
+      </video>
+      <figcaption class="how has-text-centered" style="margin-top:0.5rem;">NeuroFLOAT in under three minutes: why the fatigue campaign is so large, how the two stages cut it, and what they gain over a design family.</figcaption>
+    </figure>
     <p class="has-text-centered" style="font-size:1.25rem;font-style:italic;color:#2d3748;margin-bottom:1.5rem;font-weight:500;">
       Every new floating tower design needs a fatigue campaign of 6,468 OpenFAST simulations.<br>How many of them are really needed?
     </p>
